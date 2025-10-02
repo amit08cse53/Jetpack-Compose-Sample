@@ -14,6 +14,8 @@
 .cxx
 local.properties
 
+secrets.json
+
 
 # Created by https://www.toptal.com/developers/gitignore/api/android,androidstudio,git,kotlin,gradle,intellij
 # Edit at https://www.toptal.com/developers/gitignore?templates=android,androidstudio,git,kotlin,gradle,intellij
