@@ -15,7 +15,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.MyApplication">
         <activity
-            android:name=".splashscreen.ui.SplashActivity"
+            android:name=".features.splash.ui.SplashActivity"
             android:exported="true"
             android:label="@string/app_name"
             android:theme="@style/Theme.MyApplication">
@@ -26,11 +26,11 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".dashboard.ui.DashboardActivity"
+            android:name=".features.dashboard.ui.DashboardActivity"
             android:exported="false"
             android:label="Dashboard"
             android:theme="@style/Theme.MyApplication" />
-        <activity android:name=".detailscreen.ui.MovieDetailScreen" />
+        <activity android:name=".features.movie_details.ui.MovieDetailScreen" />
     </application>
 
 </manifest>

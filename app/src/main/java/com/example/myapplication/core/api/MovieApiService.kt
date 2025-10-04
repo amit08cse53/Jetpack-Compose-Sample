@@ -1,6 +1,7 @@
-package com.example.myapplication.network
+package com.example.myapplication.core.api
 
-import com.example.myapplication.detailscreen.model.MovieDetail
+import com.example.myapplication.features.movie_details.model.MovieDetail
+import com.example.myapplication.features.dashboard.model.TrendingMoviesResponse
 import retrofit2.Response
 import retrofit2.http.GET
 import retrofit2.http.Header

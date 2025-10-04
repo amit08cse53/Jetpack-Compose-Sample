@@ -1,8 +1,8 @@
-package com.example.myapplication.repository
+package com.example.myapplication.core.repositary
 
-import com.example.myapplication.detailscreen.model.MovieDetail
-import com.example.myapplication.network.MovieApiService
-import com.example.myapplication.network.TrendingMoviesResponse
+import com.example.myapplication.features.movie_details.model.MovieDetail
+import com.example.myapplication.core.api.MovieApiService
+import com.example.myapplication.features.dashboard.model.TrendingMoviesResponse
 import javax.inject.Inject
 
 class MovieRepositoryImpl @Inject constructor(

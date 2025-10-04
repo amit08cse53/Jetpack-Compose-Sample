@@ -1,4 +1,4 @@
-package com.example.myapplication.detailscreen.model
+package com.example.myapplication.features.movie_details.model
 
 data class MovieDetail(
     val id: Int,

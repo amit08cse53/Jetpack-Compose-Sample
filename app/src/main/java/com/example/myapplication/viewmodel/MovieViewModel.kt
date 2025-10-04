@@ -2,9 +2,9 @@ package com.example.myapplication.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.myapplication.detailscreen.model.MovieDetail
-import com.example.myapplication.network.TrendingMoviesResponse
-import com.example.myapplication.repository.MovieRepository
+import com.example.myapplication.features.movie_details.model.MovieDetail
+import com.example.myapplication.features.dashboard.model.TrendingMoviesResponse
+import com.example.myapplication.core.repositary.MovieRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

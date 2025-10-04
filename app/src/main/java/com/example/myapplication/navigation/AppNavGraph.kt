@@ -1,12 +1,12 @@
-package com.example.myapplication.util
+package com.example.myapplication.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
-import com.example.myapplication.dashboard.ui.DashboardScreen
-import com.example.myapplication.detailscreen.ui.MovieDetailScreen
-import com.example.myapplication.splashscreen.ui.SplashScreen
+import com.example.myapplication.features.dashboard.ui.DashboardScreen
+import com.example.myapplication.features.movie_details.ui.MovieDetailScreen
+import com.example.myapplication.features.splash.ui.SplashScreen
 
 @Composable
 fun AppNavGraph(navController: NavHostController) {

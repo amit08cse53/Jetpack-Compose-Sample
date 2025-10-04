@@ -1,4 +1,4 @@
-package com.example.myapplication.dashboard.model
+package com.example.myapplication.features.dashboard.model
 
 data class TrendingMovie(
     val id: Int,
