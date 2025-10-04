@@ -2,13 +2,13 @@ package com.example.myapplication.detailscreen.ui
 
 
 import android.os.Bundle
-import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -18,29 +18,12 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import coil.compose.rememberAsyncImagePainter
 import com.example.myapplication.detailscreen.model.MovieDetail
-import com.example.myapplication.detailscreen.viewmodel.MovieDetailController
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.ArrowBack
-import com.example.myapplication.dashboard.ui.DashboardScreen
 import com.example.myapplication.ui.theme.MyApplicationTheme
+import com.example.myapplication.viewmodel.MovieViewModel
+import dagger.hilt.android.AndroidEntryPoint
+import androidx.hilt.navigation.compose.hiltViewModel
 
-//import com.example.myapplication.dashboard.controller.MovieDetailController
-//import com.example.myapplication.dashboard.model.MovieDetail
-
-
-//class MovieDetailScreen : ComponentActivity() {
-//    override fun onCreate(savedInstanceState: Bundle?) {
-//        super.onCreate(savedInstanceState)
-//        enableEdgeToEdge()
-//        setContent {
-//            MyApplicationTheme {
-//                MovieDetailScreen()
-//            }
-//        }
-//    }
-//}
-
-
+@AndroidEntryPoint
 class MovieDetailScreen : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -48,10 +31,7 @@ class MovieDetailScreen : ComponentActivity() {
         val movieId = intent.getStringExtra("movie_id") ?: ""
         setContent {
             MyApplicationTheme {
-                MovieDetailScreen(
-                    movieId = movieId,
-                    onBack = { finish() }
-                )
+                MovieDetailScreen(movieId = movieId)
             }
         }
     }
@@ -59,16 +39,13 @@ class MovieDetailScreen : ComponentActivity() {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun MovieDetailScreen(movieId: String, onBack: () -> Unit) {
-    val context = LocalContext.current
-    val controller = remember { MovieDetailController(context) }
-    var movieDetail by remember { mutableStateOf<MovieDetail?>(null) }
-    var isLoading by remember { mutableStateOf(true) }
+fun MovieDetailScreen(movieId: String, onBack: () -> Unit = {}) {
+    val viewModel: MovieViewModel = hiltViewModel()
+    val movieDetail by viewModel.movieDetail.collectAsState()
+    val isLoading by viewModel.isLoading.collectAsState()
 
     LaunchedEffect(movieId) {
-        Log.d("MovieDetailScreen", "Fetching details for $movieId")
-        movieDetail = controller.getMovieDetail(movieId)
-        isLoading = false
+        viewModel.fetchMovieDetail(movieId)
     }
 
     Scaffold(

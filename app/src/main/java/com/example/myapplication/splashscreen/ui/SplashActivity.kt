@@ -35,8 +35,10 @@ import androidx.navigation.compose.rememberNavController
 import com.example.myapplication.dashboard.ui.DashboardActivity
 import com.example.myapplication.ui.theme.MyApplicationTheme
 import com.example.myapplication.util.AppNavGraph
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.delay
 
+@AndroidEntryPoint
 class SplashActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

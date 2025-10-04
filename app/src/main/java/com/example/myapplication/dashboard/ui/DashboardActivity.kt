@@ -1,8 +1,6 @@
 package com.example.myapplication.dashboard.ui
 
-import android.content.Intent
 import android.os.Bundle
-import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -46,10 +44,9 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -59,11 +56,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import coil.compose.rememberAsyncImagePainter
-import com.example.myapplication.dashboard.controller.DashboardController
 import com.example.myapplication.dashboard.model.TrendingMovie
 import com.example.myapplication.detailscreen.ui.MovieDetailScreen
 import com.example.myapplication.ui.theme.MyApplicationTheme
+import com.example.myapplication.viewmodel.MovieViewModel
+import dagger.hilt.android.AndroidEntryPoint
+import androidx.hilt.navigation.compose.hiltViewModel
 
+@AndroidEntryPoint
 class DashboardActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -87,35 +87,26 @@ data class DashboardItem(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DashboardScreen(onMovieClick: (String) -> Unit = {}) {
-    val context = LocalContext.current
-    val dashboardController = remember { DashboardController(context) }
-    var trendingMovies by remember { mutableStateOf<List<TrendingMovie>?>(null) }
-    var isLoading by remember { mutableStateOf(true) }
+    val viewModel: MovieViewModel = hiltViewModel()
+    val trendingMovies by viewModel.trendingMovies.collectAsState()
+    val isLoading by viewModel.isLoading.collectAsState()
 
     LaunchedEffect(Unit) {
-        Log.d("DashboardScreen", "🚀 Calling APIs...")
-        val movies = dashboardController.getTrendingMovies()
-        trendingMovies = movies
-        isLoading = false
+        viewModel.fetchTrendingMovies()
     }
 
-    val dashboardItems = if (!trendingMovies.isNullOrEmpty()) {
-        trendingMovies!!.map {
-            DashboardItem(
-                title = it.title ?: it.name ?: "Unknown Title",
-                subtitle = it.overview,
-                id = it.id.toString(),
-                imageUrl = "https://image.tmdb.org/t/p/w500/${it.backdrop_path}"
-
-            )
-        }
-    } else {
-        listOf(
-            DashboardItem("Home", "Go to home page" , id = "home",icon = Icons.Filled.Home),
-            DashboardItem("Profile", "View your profile", id = "home", icon = Icons.Filled.Person),
-            DashboardItem("Settings", "App settings and preferences", id = "home", icon = Icons.Filled.Settings)
+    val dashboardItems = trendingMovies?.results?.map {
+        DashboardItem(
+            title = it.title ?: it.name ?: "Unknown Title",
+            subtitle = it.overview,
+            id = it.id.toString(),
+            imageUrl = "https://image.tmdb.org/t/p/w500/${it.backdrop_path}"
         )
-    }
+    } ?: listOf(
+        DashboardItem("Home", "Go to home page", id = "home", icon = Icons.Filled.Home),
+        DashboardItem("Profile", "View your profile", id = "home", icon = Icons.Filled.Person),
+        DashboardItem("Settings", "App settings and preferences", id = "home", icon = Icons.Filled.Settings)
+    )
 
     Scaffold(
         topBar = {
@@ -128,9 +119,7 @@ fun DashboardScreen(onMovieClick: (String) -> Unit = {}) {
             )
         }
     ) { innerPadding ->
-
         if (isLoading) {
-            // Loader while waiting for API
             Box(
                 modifier = Modifier
                     .fillMaxSize()
@@ -149,22 +138,11 @@ fun DashboardScreen(onMovieClick: (String) -> Unit = {}) {
             ) {
                 items(dashboardItems) { item ->
                     DashboardListItem(item = item, onClick = {
-
-//                    val intent = Intent(context, MovieDetailScreen::class.java)
-//                    intent.putExtra("movie_id", item.id)
-//                    context.startActivity(intent)
-
                         onMovieClick(item.id)
-
-
-                    },)
+                    })
                 }
             }
         }
-
-
-
-
     }
 }
 

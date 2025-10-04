@@ -15,6 +15,8 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.hilt.android)
+    id("kotlin-kapt")
 }
 
 android {
@@ -122,10 +124,16 @@ dependencies {
 
     implementation(libs.moshi)
     implementation(libs.moshi.kotlin)
+    implementation(libs.moshi.converter)
 
-    implementation(libs.navigation.compose)
+//    implementation(libs.navigationCompose)
+    // Use direct dependency as a fallback for navigation-compose
+    implementation("androidx.navigation:navigation-compose:2.7.7")
 
 //    implementation(libs.org.json)
+    implementation(libs.hilt.android)
+    kapt(libs.hilt.compiler)
+    implementation(libs.hilt.navigation.compose)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
@@ -135,3 +143,5 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
 }
+
+// No forced JavaPoet override; rely on Hilt/Dagger to supply compatible version

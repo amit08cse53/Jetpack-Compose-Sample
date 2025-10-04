@@ -1,14 +1,4 @@
 package com.example.myapplication.dashboard.model
 
-data class TrendingMoviesResponse(
-    val results: List<TrendingMovie>
-)
-
-data class TrendingMovie(
-    val id: Int,
-    val title: String?,
-    val name: String?,
-    val overview: String,
-    val poster_path: String?,
-    val backdrop_path: String?
-)
+// This file is not needed because TrendingMoviesResponse is defined in the network package.
+// File left intentionally empty to avoid duplicate class errors.
