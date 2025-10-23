@@ -5,6 +5,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import com.example.myapplication.features.dashboard.ui.DashboardScreen
+import com.example.myapplication.features.galary.ui.MainBoardScreen
 import com.example.myapplication.features.movie_details.ui.MovieDetailScreen
 import com.example.myapplication.features.splash.ui.SplashScreen
 
@@ -14,11 +15,18 @@ fun AppNavGraph(navController: NavHostController) {
         composable("splash") {
             SplashScreen(navController = navController)
         }
-        composable("dashboard") {
-            DashboardScreen(
+        composable("mainboard") {
+            MainBoardScreen(navController = navController,
                 onMovieClick = { movieId ->
                     navController.navigate("detail/$movieId")
                 }
+            )
+        }
+        composable("dashboard") {
+            DashboardScreen(navController = navController
+//                onMovieClick = { movieId ->
+//                    navController.navigate("detail/$movieId")
+//                }
             )
         }
         composable("detail/{movieId}") { backStackEntry ->

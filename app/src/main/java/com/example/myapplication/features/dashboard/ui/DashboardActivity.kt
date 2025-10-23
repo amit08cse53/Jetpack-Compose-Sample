@@ -49,15 +49,25 @@ import com.example.myapplication.ui.theme.MyApplicationTheme
 import com.example.myapplication.features.dashboard.viewmodel.DashboardViewModel
 import dagger.hilt.android.AndroidEntryPoint
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.rememberNavController
+import com.example.myapplication.navigation.AppNavGraph
 
 @AndroidEntryPoint
 class DashboardActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+//        enableEdgeToEdge()
+//        setContent {
+//            MyApplicationTheme {
+//                DashboardScreen()
+//            }
+//        }
         enableEdgeToEdge()
         setContent {
             MyApplicationTheme {
-                DashboardScreen()
+                val navController = rememberNavController()
+                AppNavGraph(navController = navController)
             }
         }
     }
@@ -73,7 +83,7 @@ data class DashboardItem(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun DashboardScreen(onMovieClick: (String) -> Unit = {}) {
+fun DashboardScreen(navController: NavHostController, onMovieClick: (String) -> Unit = {}) {
     val viewModel: DashboardViewModel = hiltViewModel()
     val trendingMovies by viewModel.trendingMovies.collectAsState()
     val isLoading by viewModel.isLoading.collectAsState()
@@ -125,7 +135,12 @@ fun DashboardScreen(onMovieClick: (String) -> Unit = {}) {
             ) {
                 items(dashboardItems) { item ->
                     DashboardListItem(item = item, onClick = {
-                        onMovieClick(item.id)
+//                        onMovieClick(item.id)
+
+                        navController.navigate("detail/${item.id}") {
+//                            popUpTo("splash") { inclusive = true }
+                        }
+
                     })
                 }
             }
@@ -193,25 +208,25 @@ fun DashboardListItem(
     }
 }
 
-@Preview(showBackground = true)
-@Composable
-fun DashboardScreenPreview() {
-    MyApplicationTheme {
-        DashboardScreen()
-    }
-}
-
-@Preview(showBackground = true)
-@Composable
-fun DashboardListItemPreview() {
-    MyApplicationTheme {
-        DashboardListItem(
-            item = DashboardItem(
-                title = "Home",
-                subtitle = "Go to home page",
-                icon = Icons.Filled.Home,
-                id = "test"
-            ),
-        )
-    }
-}
+//@Preview(showBackground = true)
+//@Composable
+//fun DashboardScreenPreview() {
+//    MyApplicationTheme {
+//        DashboardScreen()
+//    }
+//}
+//
+//@Preview(showBackground = true)
+//@Composable
+//fun DashboardListItemPreview() {
+//    MyApplicationTheme {
+//        DashboardListItem(
+//            item = DashboardItem(
+//                title = "Movie Title",
+//                subtitle = "Movie Overview",
+//                id = "123",
+//                imageUrl = "https://example.com/movie_image.jpg"
+//            )
+//        )
+//    }
+//}

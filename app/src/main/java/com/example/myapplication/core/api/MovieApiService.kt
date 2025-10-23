@@ -23,5 +23,12 @@ interface MovieApiService {
         @Header("Authorization") authorization: String,
         @Query("language") language: String = "en-US"
     ): Response<MovieDetail>
+
+    @GET("tv/changes")
+    suspend fun getTrendingTv(
+        @Header("accept") accept: String = "application/json",
+        @Header("Authorization") authorization: String,
+        @Query("language") language: String = "en-US"
+    ): Response<MovieDetail>
 }
 

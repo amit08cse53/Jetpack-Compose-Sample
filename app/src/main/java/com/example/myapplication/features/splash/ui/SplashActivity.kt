@@ -15,21 +15,16 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
-import com.example.myapplication.ui.theme.MyApplicationTheme
 import com.example.myapplication.navigation.AppNavGraph
+import com.example.myapplication.ui.theme.MyApplicationTheme
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.delay
 
@@ -43,32 +38,18 @@ class SplashActivity : ComponentActivity() {
                 val navController = rememberNavController()
                 AppNavGraph(navController = navController)
             }
-
-//            MyApplicationTheme {
-//                AppNavGraph()
-//                SplashScreen()
-//            }
         }
     }
 }
 
 @Composable
 fun SplashScreen(navController: NavHostController) {
-    val context = LocalContext.current
-    var isLoading by remember { mutableStateOf(true) }
-
-    // Auto-navigate to MainActivity after 3 seconds
     LaunchedEffect(Unit) {
         delay(3000) // 3 seconds delay
-        isLoading = false
-//        val intent = Intent(context, DashboardActivity::class.java)
-//        context.startActivity(intent)
-//        (context as ComponentActivity).finish()
-
-        navController.navigate("dashboard") {
+        navController.navigate("mainboard") {
+//        navController.navigate("dashboard") {
             popUpTo("splash") { inclusive = true }
         }
-
     }
 
     Box(
@@ -83,7 +64,6 @@ fun SplashScreen(navController: NavHostController) {
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.SpaceBetween
         ) {
-            // App name at the top
             Text(
                 text = "My Application",
                 style = MaterialTheme.typography.headlineLarge,
@@ -93,7 +73,6 @@ fun SplashScreen(navController: NavHostController) {
                 modifier = Modifier.padding(top = 100.dp)
             )
 
-            // Loader at the bottom
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 modifier = Modifier.padding(bottom = 100.dp)
@@ -118,6 +97,7 @@ fun SplashScreen(navController: NavHostController) {
 @Composable
 fun SplashScreenPreview() {
     MyApplicationTheme {
-//        SplashScreen()
+        val navController = rememberNavController()
+        SplashScreen(navController)
     }
 }
